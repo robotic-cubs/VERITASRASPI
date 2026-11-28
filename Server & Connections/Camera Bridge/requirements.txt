@@ -1,0 +1,8 @@
+ultralytics
+opencv-python
+requests
+python-dotenv
+pyzmq>=26.0
+# Optional, only for plate-text reading (large download):
+# easyocr   (recommended for plate text; or install the Tesseract program + pytesseract)
+pyautogui
