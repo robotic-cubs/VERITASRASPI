@@ -1,0 +1,7 @@
+:root { color-scheme: dark; font-family: Inter, "Segoe UI", system-ui, sans-serif; background: #0f1315; }
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-height: 100%; margin: 0; }
+.runtime-root { display: contents; }
+.runtime-error { min-height: 100vh; padding: 3rem; color: #e2e8e7; background: #0f1315; font: 16px/1.5 system-ui, sans-serif; }
+.runtime-error code { color: #4cc38a; }
+

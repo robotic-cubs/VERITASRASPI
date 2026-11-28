@@ -1,0 +1,230 @@
+.pg .cams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.pg .cams.camera-feeds {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pg .cams > .panel,
+.pg .cams > article.panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.pg .cams .ch {
+  margin-bottom: 8px;
+}
+
+.pg .cams .cam {
+  min-height: 180px;
+  position: relative;
+}
+
+.camera-feed-wait,
+.camera-feed-overlay {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 18px;
+  color: var(--mut);
+  text-align: center;
+}
+
+.camera-feed-overlay {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  background: rgb(5 7 8 / 70%);
+  pointer-events: none;
+}
+
+.pg .feedgrid {
+  gap: 12px;
+}
+
+.pg .fsplit {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.pg .fcol {
+  min-width: 0;
+}
+
+.pg .fh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detection-cards {
+  display: grid;
+  gap: 10px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 2px;
+}
+
+.detection-card {
+  display: grid;
+  grid-template-columns: minmax(130px, 38%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 70%, #050708);
+  min-width: 0;
+}
+
+.detection-image {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 148px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--mut);
+  background: #050708;
+  text-align: center;
+  font-size: 12px;
+}
+
+.detection-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.detection-info {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.detection-plate {
+  font-size: clamp(16px, 1.3vw, 22px);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.registration-check {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+}
+
+.registration-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--r);
+  opacity: 1;
+}
+
+.registration-check.valid {
+  color: var(--g);
+}
+
+.registration-check.valid input {
+  accent-color: var(--g);
+}
+
+.registration-check.invalid {
+  color: var(--o, #ff9b28);
+}
+
+.registration-check.compact {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.detection-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  color: var(--mut);
+  font-size: 11px;
+}
+
+.detection-meta span {
+  white-space: nowrap;
+}
+
+.veritas-confirm {
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--panel, #101416);
+}
+
+.veritas-confirm::backdrop {
+  background: rgb(0 0 0 / 68%);
+}
+
+.veritas-confirm .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 650px) {
+  .pg .fsplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg .fh {
+    align-items: flex-start;
+  }
+  .detection-card {
+    grid-template-columns: minmax(110px, 36%) minmax(0, 1fr);
+    gap: 9px;
+    padding: 8px;
+  }
+  .detection-image {
+    height: 120px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pg .cams.camera-feeds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.combined-detection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 150px;
+}
+
+.combined-detection img {
+  display: block;
+  width: 82px;
+  height: 52px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #050708;
+}
+
+@media (max-width: 650px) {
+  .combined-detection img { width: 68px; height: 44px; }
+}

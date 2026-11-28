@@ -1,0 +1,99 @@
+GOOGLE APPS SCRIPT (do this once after copying the updated project)
+-------------------------------------------------------------------
+1. Open the Google Sheet's Apps Script project (Extensions > Apps Script).
+2. Open Code.gs, replace its entire contents with the separate updated Code.gs file, then Save.
+   Keep the other .gs files in the project; do not delete them.
+3. In Project Settings > Script properties, keep/set INGEST_KEY to the same secret used by the Pi.
+   No new property is needed for vehicle collisions. Do not share the key.
+4. Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy.
+
+RASPBERRY PI
+------------
+Do the OS setup once. Add camera/GPIO access, then reboot:
+sudo apt update
+sudo apt install -y unzip python3 python3-venv python3-pip \
+  python3-gpiozero python3-lgpio v4l-utils
+sudo usermod -aG video,gpio "$USER"
+sudo reboot
+
+Use the Raspberry Pi desktop Terminal. Run these steps from the already-present
+VERITAS project folder; do not extract the project again:
+cd ~/VERITAS
+v4l2-ctl --list-devices
+
+Camera mapping from this Pi's device listing: TOPDOWN is the PC camera at device
+0; FOOT is the XJS-CT48 camera at device 2. Devices 1 and 3 are secondary nodes
+for those cameras. If you connect them differently, set the correct numbers in
+this same Terminal before calibration and keep it open for later startup.
+
+The Python entry point runs the included launchers and shows their progress in
+this Terminal. No extraction step is needed if the project folder is already
+present on the Pi.
+
+1. Calibrate both cameras. The launcher labels PC as TOPDOWN and XJS as FOOT.
+   Choose option 3, calibrate TOPDOWN first, then FOOT.
+   Press S after choosing landmarks and again to accept each preview.
+python3 "Run VERITAS on Raspberry Pi.py" calibrate
+
+2. Refresh/check the cameras. Wait for both camera windows and confirm they run.
+   Press Ctrl+C once to stop this check; wait until the script returns to the shell.
+python3 "Run VERITAS on Raspberry Pi.py" services
+
+3. Start the full system. This starts the API, broker, both cameras, GPIO signals,
+   and the website together. Leave this terminal running while VERITAS is in use.
+python3 "Run VERITAS on Raspberry Pi.py" full
+
+The launcher checks the PyTorch/TorchVision NMS operator needed by the camera AI
+and repairs it with a matched CPU package pair if needed. Keep the Pi connected
+to the internet for this first-time package download.
+
+Camera detections, violations, and traffic signal states are stored locally in
+Server & Connections/API/veritas.sqlite3. Apps Script syncing remains in the
+background through a persistent SQLite outbox, so a slow or offline Sheets
+response does not hold up camera processing. Existing API/data.json records are
+migrated to SQLite once on first startup and the JSON file is left in place.
+Traffic signal changes are restored from SQLite when the broker starts. Signal
+history is available from the local API at /api/traffic/road-states/history.
+The RED/GREEN buttons queue repeated clicks in order, and each accepted signal
+change is saved in that SQLite history.
+
+For an unregistered plate, type the exact plate beside the evidence image and
+choose Unregistered. The camera evidence and violation details are kept in the
+SQLite Violations records for the reports page. Apps Script closes the pending
+review as rejected with an unregistered note so it cannot be confirmed to a
+driver account.
+
+The full mode is also the default, so `python3 "Run VERITAS on Raspberry Pi.py"`
+starts the full system. Run these commands in Raspberry Pi OS desktop Terminal;
+calibration needs the desktop camera windows. If the terminal is only a black
+window with a cursor, it is waiting for a command: type one of the commands above
+and press Enter. Leave the full-mode terminal open while VERITAS runs.
+
+To control the same live signals from another Pi Terminal while the full system
+is running, use:
+cd ~/VERITAS
+~/VERITAS-venvs/pi/bin/python3 "Server & Connections/Camera Bridge/traffic_signal_terminal.py"
+
+From the admin website, open Smart Traffic Signals and choose RED or GREEN for
+each road. The broker publishes the selected state to the dashboard and uses
+that same state for red-light detection when a tracked vehicle enters
+main_intersection from one of that road's configured approach zones. The three
+road-to-zone and BCM GPIO mappings are in
+Server & Connections/Camera Bridge/traffic_checkers.json.
+
+Before starting the full system, make sure Apps Script has the updated Code.gs
+deployed as a new version and its `INGEST_KEY` Script Property matches
+`INGEST_KEY` in Server & Connections/API/.env so queued rows can sync. The full
+launcher checks this connection and warns if it is unavailable, then continues
+with local SQLite. Camera-services mode skips the Apps Script check. Fix an
+outdated deployment or key mismatch when you want Sheets syncing restored;
+camera permission and camera-device errors still need fixing before cameras run.
+
+If the full launcher says "temporary failure in name resolution", the Pi cannot
+resolve Google's host name. Check internet and DNS from the Pi Terminal:
+ping -c 1 1.1.1.1
+getent hosts script.google.com
+Both should work before expecting queued records to sync to Apps Script. Local
+SQLite recording works while Apps Script is unreachable.
+
+hostname -I
