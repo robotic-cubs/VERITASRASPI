@@ -1,0 +1,19 @@
+.linkbtn { padding: 0; border: 0; color: var(--g); background: transparent; text-decoration: underline; }
+.linkbtn:hover { background: transparent; }
+.ownership-review-embedded { margin-top: 18px; }
+.ownership-review-embedded > h2 { border-top: 1px solid var(--line); padding-top: 18px; }
+.ownership-review-embedded .modal .box { width: min(560px, calc(100vw - 28px)); max-height: 90vh; overflow: auto; padding: 20px; }
+.ownership-review-embedded .modal .box label { display: block; margin: 12px 0 5px; color: var(--mut); font-size: 12px; }
+.ownership-review-embedded .modal .box input,
+.ownership-review-embedded .modal .box textarea { width: 100%; }
+.ownership-review-embedded .modal .box .row { display: flex; gap: 8px; margin-top: 14px; }
+.ownership-review-embedded .modal .box .msg.show { padding: 10px; margin: 10px 0; }
+.admin-vehicle-confirm .box { width: min(520px, 100%); max-height: 90vh; overflow: auto; padding: 20px; }
+.admin-vehicle-confirm .box h2 { margin-top: 0; }
+.admin-vehicle-confirm .box .tools { margin-top: 16px; }
+
+.vehicle-database-primary { display:flex; min-width:0; flex-direction:column; gap:16px; }
+.vehicle-database-primary-heading { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:rgba(15,18,19,.88); }
+.vehicle-database-primary-heading span { color:var(--g); font-size:10px; font-weight:800; letter-spacing:.16em; }
+.vehicle-database-primary-heading h2 { margin:4px 0; font-size:20px; }
+.vehicle-database-primary-heading p { margin:0; color:var(--mut); font-size:12px; }

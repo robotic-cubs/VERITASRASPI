@@ -1,0 +1,1 @@
+import{o as e,r as t,s as n,t as r}from"./site-DpVHBYXv.js";n();var i=e(),a=t();(0,i.createRoot)(document.getElementById(`root`)).render((0,a.jsx)(r,{src:`./legacy/admin.html`}));

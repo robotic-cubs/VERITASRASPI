@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset password | VERITAS Driver Portal</title>
+    <link rel="icon" href="../assets/logos/VERITAS_LOGO.png" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/chatbot.css" />
+  </head>
+  <body>
+    <main id="main">
+      <div class="pg">
+        <div class="authwrap">
+          <div class="formcard narrow">
+            <div class="panel">
+              <div id="s1">
+                <h1>Forgot your password?</h1>
+                <p class="sub">
+                  Enter your account email. If it matches an account, we will send a 6-digit code.
+                </p>
+                <form id="f1" novalidate>
+                  <label for="e">Email</label><input type="email" id="e" autocomplete="username" />
+                  <button class="pri go" id="g1">Send code</button>
+                  <div class="msg" id="m1" role="alert"></div>
+                </form>
+              </div>
+              <div id="s2" style="display: none">
+                <h1>Choose a new password</h1>
+                <p class="sub" id="sent"></p>
+                <form id="f2" novalidate>
+                  <label for="c">6-digit code</label
+                  ><input
+                    type="text"
+                    id="c"
+                    class="codebox"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="one-time-code"
+                  />
+                  <label for="n">New password</label
+                  ><input type="password" id="n" autocomplete="new-password" />
+                  <div class="hint">At least 8 characters, with a letter and a number.</div>
+                  <label for="n2">Confirm new password</label
+                  ><input type="password" id="n2" autocomplete="new-password" />
+                  <button class="pri go" id="g2">Reset password</button>
+                  <div class="msg" id="m2" role="alert"></div>
+                  <div class="row">
+                    <button type="button" class="ghost sm" id="again">Send a new code</button>
+                  </div>
+                </form>
+              </div>
+              <div id="s3" style="display: none; text-align: center">
+                <div class="tick">&#10003;</div>
+                <h1>Password changed</h1>
+                <p class="sub">All other devices were signed out.</p>
+                <a
+                  class="pri go"
+                  style="display: block; text-decoration: none; text-align: center; border-radius: 8px"
+                  href="login.html"
+                  >Log in</a
+                >
+              </div>
+              <p class="foot"><a href="login.html">Back to log in</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="../assets/js/veritas-config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/car-nav.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/forgot-inline-01.js"></script>
+    <script src="assets/js/forgot-inline-02.js"></script>
+    <script src="assets/js/chatbot.js" defer></script>
+  </body>
+</html>

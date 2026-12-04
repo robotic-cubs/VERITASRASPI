@@ -1,0 +1,91 @@
+/* ==========================================================
+   12. ASSISTANT GREETING MESSAGE
+   ========================================================== */
+
+.m.hello {
+  padding: 12px 14px;
+  max-width: 96%;
+  animation: hin 0.35s ease both;
+}
+.hid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.hid b {
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+.hon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--mut);
+}
+.hon:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mut);
+}
+.hon.ok {
+  color: var(--g);
+}
+.hon.ok:before {
+  background: var(--g);
+  animation: hpulse 2.4s infinite;
+}
+.hon.wn {
+  color: var(--o);
+}
+.hon.wn:before {
+  background: var(--o);
+}
+.hon.bd {
+  color: var(--r);
+}
+.hon.bd:before {
+  background: var(--r);
+}
+.hbody b {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+@keyframes hpulse {
+  0% {
+    box-shadow: 0 0 0 0 #4cc38a77;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px #4cc38a00;
+  }
+}
+@keyframes hin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+#chips .chip2 {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+#chips .chip2:hover {
+  background: #4cc38a26;
+  border-color: #4cc38a99;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hon.ok:before,
+  .m.hello {
+    animation: none;
+  }
+}
+

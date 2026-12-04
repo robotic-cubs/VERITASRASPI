@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VERITAS Driver Portal</title>
+    <script>
+      if (/\/legacy(?:-fallback)?\/portal\/app\.html$/.test(location.pathname)) {
+        const portal = new URL('/portal.html', location.origin);
+        portal.searchParams.set('page', 'app');
+        portal.hash = location.hash || '#/dashboard';
+        location.replace(portal.href);
+      }
+    </script>
+    <link rel="icon" href="../assets/logos/VERITAS_LOGO.png" />
+    <link rel="stylesheet" href="assets/css/veritas-ui.css" />
+    <link rel="stylesheet" href="assets/css/portal.css" />
+    <link rel="stylesheet" href="../assets/css/veritas-skin.css" />
+    <link rel="stylesheet" href="assets/css/hud.css" />
+  </head>
+  <body class="hud">
+    <main id="main">
+      <div class="pg"><p class="mut">Loading…</p></div>
+    </main>
+    <script src="../assets/js/veritas-config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/car-nav.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/app-inline-01.js"></script>
+    <script src="assets/js/hud.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+  </body>
+</html>

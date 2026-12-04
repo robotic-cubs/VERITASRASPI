@@ -1,0 +1,532 @@
+/* ==========================================================================
+   VERITAS SKIN: one shared visual layer for admin.html, every portal page and portal-admin.html.
+   It only changes how things LOOK (colours, glass, glow, borders, buttons, forms, motion).
+   It never changes widths, positions, display, ordering or any behaviour, so every layout,
+   the floating collapsible glassmorphism sidebar, the logo crop and all scripts stay as they were.
+   Load it LAST, after admin.html's own <style> / veritas-ui.css / portal.css / portal-admin.css.
+   Change the whole look from the tokens in :root below.
+   Palette: black base + traffic-signal colours. GREEN = go / ok, YELLOW = info, ORANGE = pending / warning, RED = stop / danger.
+   ========================================================================== */
+
+:root {
+  --bg: #07080a;
+  --panel: rgba(20, 23, 27, 0.62);
+  --p2: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.12);
+  --ink: #f1f4f5;
+  --mut: #9aa6ab;
+  --g: #2fe38a;
+  --y: #ffd23f;
+  --o: #ff8a1f;
+  --r: #ff4757;
+  --glass: rgba(18, 21, 25, 0.55);
+  --blur: blur(18px) saturate(140%);
+  --radius: 16px;
+  --radius-s: 11px;
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- page background: ambient signal glow + faint dashed lane line ---------- */
+html {
+  background: var(--bg);
+}
+body {
+  font-family: var(--font);
+  background: transparent; /* html paints the base colour so body::before's glow can show through */
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 380px at 8% 6%, rgba(255, 71, 87, 0.2), transparent 70%),
+    radial-gradient(560px 420px at 96% 12%, rgba(47, 227, 138, 0.16), transparent 70%),
+    radial-gradient(520px 420px at 82% 100%, rgba(255, 138, 31, 0.16), transparent 70%),
+    radial-gradient(420px 320px at 4% 96%, rgba(255, 210, 63, 0.12), transparent 70%),
+    var(--bg);
+}
+body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: -10%;
+  bottom: -10%;
+  width: 6px;
+  margin-left: -3px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background: repeating-linear-gradient(to bottom, #fff 0 46px, transparent 46px 92px);
+}
+main {
+  background: transparent;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-weight: 650;
+}
+a {
+  color: var(--g);
+}
+:focus-visible {
+  outline: 2px solid var(--y);
+  outline-offset: 2px;
+}
+code {
+  background: var(--p2);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+/* ---------- glass surfaces ---------- */
+.panel,
+.card,
+.guide,
+.acc,
+.conn {
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.panel,
+.card,
+.acc {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+.guide {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--line);
+}
+.guide div {
+  background: rgba(20, 23, 27, 0.7);
+}
+.guide b {
+  color: var(--y);
+}
+.panel > h2:first-child {
+  font-weight: 650;
+}
+
+/* KPI / stat cards: glowing signal strip on top (replaces the flat coloured top border) */
+.card {
+  position: relative;
+  border-top: 1px solid var(--line);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--g);
+  box-shadow: 0 0 14px var(--g);
+  pointer-events: none;
+}
+.card.o::before {
+  background: var(--o);
+  box-shadow: 0 0 14px var(--o);
+}
+.card.r::before {
+  background: var(--r);
+  box-shadow: 0 0 14px var(--r);
+}
+.card.n::before {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+a.card:hover {
+  transform: translateY(-3px);
+}
+.card strong {
+  font-weight: 700;
+}
+
+/* ---------- logo plate ---------- */
+.logo,
+#tb img {
+  border: 1px solid var(--line);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+/* ---------- glass sidebar: same shape, size, collapse and behaviour; new colours, glow and signal strip ---------- */
+aside {
+  background:
+    linear-gradient(90deg, var(--r) 0 25%, var(--o) 25% 50%, var(--y) 50% 75%, var(--g) 75% 100%) 12px 0 / calc(100% - 24px) 3px no-repeat,
+    var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-color: var(--line);
+  box-shadow:
+    0 10px 34px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+aside a,
+aside .nb2 {
+  color: #cdd6d9;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+aside a:hover,
+aside .nb2:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+aside a.on {
+  background: linear-gradient(90deg, rgba(47, 227, 138, 0.22), rgba(47, 227, 138, 0.05));
+  color: #fff;
+  box-shadow:
+    0 0 18px rgba(47, 227, 138, 0.14),
+    inset 0 0 0 1px rgba(47, 227, 138, 0.38);
+}
+aside a.on::before {
+  box-shadow: 0 0 10px var(--g);
+}
+aside a.on svg,
+.nb2.on {
+  color: var(--g);
+}
+aside h4 {
+  color: #6f7d82;
+}
+aside .conn,
+aside .who {
+  background: var(--p2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.dot.g {
+  box-shadow: 0 0 8px var(--g);
+}
+
+/* ---------- tables ---------- */
+th {
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom-color: var(--line);
+}
+td {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+tr.click {
+  transition: background 0.15s;
+}
+tr.click:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+tr.sel {
+  background: rgba(47, 227, 138, 0.08);
+  box-shadow: inset 3px 0 0 var(--g);
+}
+.fp th {
+  background: rgba(14, 16, 19, 0.92);
+}
+
+/* ---------- licence plate ---------- */
+.plate {
+  background: linear-gradient(#fff, #e7ebee);
+  border-color: #2a2f35;
+  border-radius: 5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.plate.un {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- status badges (green go / orange waiting / red stop / grey neutral) ---------- */
+.b,
+.chip {
+  border: 1px solid transparent;
+}
+.b-g,
+.b-ok {
+  background: rgba(47, 227, 138, 0.14);
+  color: var(--g);
+  border-color: rgba(47, 227, 138, 0.35);
+}
+.b-o,
+.b-warn {
+  background: rgba(255, 138, 31, 0.14);
+  color: var(--o);
+  border-color: rgba(255, 138, 31, 0.38);
+}
+.b-r,
+.b-bad {
+  background: rgba(255, 71, 87, 0.14);
+  color: var(--r);
+  border-color: rgba(255, 71, 87, 0.4);
+}
+.b-info {
+  background: rgba(255, 210, 63, 0.14);
+  color: var(--y);
+  border-color: rgba(255, 210, 63, 0.38);
+}
+.b-n,
+.b-mute {
+  background: rgba(154, 166, 171, 0.14);
+  color: var(--mut);
+  border-color: rgba(154, 166, 171, 0.25);
+}
+
+/* ---------- buttons: soft glass pills with lift on hover ---------- */
+button,
+.btn {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  font-weight: 550;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+button:hover,
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  filter: none;
+  transform: translateY(-1px);
+}
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+button:disabled {
+  transform: none;
+}
+.pri {
+  background: linear-gradient(135deg, #3dffa0, #1fbf6f);
+  border-color: rgba(47, 227, 138, 0.7);
+  color: #03170d;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(47, 227, 138, 0.32);
+}
+.pri:hover,
+button.pri:hover {
+  background: linear-gradient(135deg, #5affb2, #27d17c);
+  box-shadow: 0 8px 28px rgba(47, 227, 138, 0.5);
+}
+.dng {
+  background: linear-gradient(135deg, #ff6b78, #ff4757);
+  border-color: rgba(255, 71, 87, 0.7);
+  color: #1f0408;
+  box-shadow: 0 6px 22px rgba(255, 71, 87, 0.28);
+}
+.dng:hover {
+  background: linear-gradient(135deg, #ff808b, #ff5565);
+}
+.danger {
+  background: rgba(255, 71, 87, 0.08);
+  border-color: rgba(255, 71, 87, 0.55);
+  color: var(--r);
+}
+.danger:hover {
+  background: rgba(255, 71, 87, 0.2);
+  box-shadow: 0 0 18px rgba(255, 71, 87, 0.3);
+}
+.ghost {
+  background: transparent;
+}
+.tabs button.on {
+  background: linear-gradient(135deg, var(--y), var(--o));
+  border-color: var(--o);
+  color: #1d1100;
+  box-shadow: 0 4px 18px rgba(255, 138, 31, 0.35);
+}
+/* buttons that are part of the sidebar / accordion keep their own shape (rules above must not round them) */
+aside .nb2,
+.acc-q {
+  transform: none;
+}
+aside .nb2 {
+  font-weight: inherit;
+}
+
+/* ---------- forms ---------- */
+label {
+  color: var(--mut);
+  font-weight: 500;
+}
+:is(body, .pg, .box, dialog) input[type="text"],
+:is(body, .pg, .box, dialog) input[type="email"],
+:is(body, .pg, .box, dialog) input[type="password"],
+:is(body, .pg, .box, dialog) input[type="tel"],
+:is(body, .pg, .box, dialog) input[type="date"],
+:is(body, .pg, .box, dialog) input[type="number"],
+:is(body, .pg, .box, dialog) input[type="search"],
+:is(body, .pg, .box, dialog) input[type="url"],
+:is(body, .pg, .box, dialog) textarea,
+:is(body, .pg, .box, dialog) select {
+  background: rgba(0, 0, 0, 0.38);
+  border-color: var(--line);
+  border-radius: var(--radius-s);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+:is(body, .pg, .box, dialog) input:focus,
+:is(body, .pg, .box, dialog) textarea:focus,
+:is(body, .pg, .box, dialog) select:focus {
+  outline: none;
+  border-color: var(--g);
+  box-shadow: 0 0 0 3px rgba(47, 227, 138, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+}
+select option {
+  background: #14171b;
+  color: var(--ink);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #5d6a70;
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--r) !important;
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.22) !important;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--g);
+}
+
+/* ---------- messages, notices, banners ---------- */
+.msg {
+  background: rgba(255, 71, 87, 0.1);
+  border-radius: 0 11px 11px 0;
+}
+.msg.ok {
+  background: rgba(47, 227, 138, 0.1);
+}
+.note,
+.banner {
+  background: rgba(255, 138, 31, 0.1);
+  border: 1px solid rgba(255, 138, 31, 0.45);
+  color: #ffb366;
+  border-radius: 12px;
+}
+.note.info {
+  background: rgba(255, 210, 63, 0.09);
+  border-color: rgba(255, 210, 63, 0.4);
+  color: var(--y);
+}
+
+/* ---------- dialogs, toasts ---------- */
+dialog,
+.modal .box {
+  background: rgba(22, 25, 30, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.modal {
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.toast {
+  background: var(--g);
+  color: #03170d;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.toast.bad {
+  background: var(--r);
+  color: #1f0408;
+}
+
+/* ---------- portal components ---------- */
+.steps i {
+  background: rgba(255, 255, 255, 0.12);
+  height: 5px;
+}
+.steps i.on {
+  background: linear-gradient(90deg, var(--y), var(--g));
+  box-shadow: 0 0 10px rgba(47, 227, 138, 0.4);
+}
+.tick {
+  background: rgba(47, 227, 138, 0.15);
+  border: 1px solid rgba(47, 227, 138, 0.5);
+  box-shadow: 0 0 28px rgba(47, 227, 138, 0.35);
+}
+.flow .panel:before {
+  background: rgba(47, 227, 138, 0.15);
+  border: 1px solid rgba(47, 227, 138, 0.4);
+}
+.feat svg {
+  filter: drop-shadow(0 0 6px rgba(47, 227, 138, 0.45));
+}
+.radio {
+  border-radius: var(--radius-s);
+}
+.radio:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.radio.on {
+  border-color: var(--g);
+  background: rgba(47, 227, 138, 0.1);
+  box-shadow: 0 0 16px rgba(47, 227, 138, 0.18);
+}
+.acc-q:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.srow {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+/* receipts stay plain white: they are printed / saved */
+.receipt {
+  background: #fff;
+  color: #1b2430;
+}
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

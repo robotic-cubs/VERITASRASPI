@@ -1,0 +1,532 @@
+/* Portal-only additions. Everything is built from admin.html's tokens (--g --o --r --p2 --line --mut --glass); veritas-ui.css must load first. */
+.pg {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.pg.narrow {
+  max-width: 620px;
+}
+.sm {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.hint {
+  font-size: 12px;
+  color: var(--mut);
+  margin-top: 4px;
+}
+code {
+  background: var(--bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+a {
+  color: var(--g);
+}
+
+/* smooth in-page switching (tabs, routes): a short fade+rise, disabled by admin's prefers-reduced-motion rule */
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade {
+  animation: fadein 0.22s ease both;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* forms: admin.html styles text/textarea/select; the portal also needs the other input types */
+.pg input[type="text"],
+.pg input[type="email"],
+.pg input[type="password"],
+.pg input[type="tel"],
+.pg input[type="date"],
+.pg input[type="number"],
+.pg textarea,
+.pg select,
+.box input,
+.box textarea,
+.box select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pg input:focus,
+.pg textarea:focus,
+.pg select:focus,
+.box input:focus,
+.box textarea:focus {
+  border-color: var(--g);
+}
+.pg textarea,
+.box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+input.big {
+  font-size: 19px;
+  letter-spacing: 0.07em;
+  padding: 10px 12px;
+  text-transform: uppercase;
+}
+input::placeholder,
+textarea::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  color: #5f6c70;
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--r) !important;
+  box-shadow: 0 0 0 1px var(--r);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--g);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 14px;
+}
+@media (max-width: 560px) {
+  .grid2,
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+.go {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  font-size: 14.5px;
+}
+.danger {
+  background: transparent;
+  border-color: #e5596a80;
+  color: var(--r);
+}
+.ghost {
+  background: transparent;
+}
+.msg {
+  display: none;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--r);
+  background: var(--p2);
+  border-radius: 0 6px 6px 0;
+}
+.msg.ok {
+  border-left-color: var(--g);
+}
+.msg.show {
+  display: block;
+}
+.note {
+  border: 1px solid var(--o);
+  background: #f5b94218;
+  color: var(--o);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.note.info {
+  border-color: var(--g);
+  background: #3ddc9712;
+  color: var(--g);
+}
+
+/* centred form card inside the page shell (login, sign-up, forgot, quick registration) */
+.authwrap {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4vh;
+}
+.formcard {
+  width: 100%;
+  max-width: 540px;
+}
+.formcard.narrow {
+  max-width: 440px;
+}
+.formcard h1 {
+  margin-bottom: 2px;
+}
+.foot {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+}
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.25s;
+}
+.steps i.on {
+  background: var(--g);
+}
+.stephead {
+  color: var(--mut);
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+.tick {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #3ddc9720;
+  color: var(--g);
+  font-size: 30px;
+  line-height: 56px;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+.codebox {
+  font-size: 26px !important;
+  letter-spacing: 0.35em;
+  text-align: center;
+  padding: 12px !important;
+}
+.prof {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+.prof small {
+  display: block;
+  color: var(--mut);
+  font-size: 11.5px;
+}
+.srow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #20282b;
+}
+
+/* landing page */
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+.hero .panel {
+  margin: 0;
+}
+.feat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.feat .panel {
+  margin: 0;
+  padding: 12px 14px;
+}
+.feat svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--g);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 6px;
+}
+.feat b {
+  display: block;
+  margin-bottom: 2px;
+}
+.feat p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.flow {
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.flow .panel {
+  margin: 0;
+  position: relative;
+  padding-top: 34px;
+}
+.flow .panel:before {
+  counter-increment: s;
+  content: counter(s);
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3ddc9720;
+  color: var(--g);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 20px;
+}
+.flow b {
+  display: block;
+  margin-bottom: 2px;
+}
+.flow p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 12.5px;
+}
+
+/* accordion: same toggle language as admin.html's collapsible (arrow indicator, aria-expanded) with a smooth height transition */
+.acc {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.acc-item + .acc-item {
+  border-top: 1px solid var(--line);
+}
+.acc-q {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.acc-q:hover {
+  background: var(--p2);
+  filter: none;
+}
+.acc-q:after {
+  content: "\25BE";
+  color: var(--mut);
+  transition: transform 0.2s;
+}
+.acc-item.open .acc-q:after {
+  transform: rotate(180deg);
+  color: var(--g);
+}
+.acc-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.acc-item.open .acc-a {
+  grid-template-rows: 1fr;
+}
+.acc-a > div {
+  overflow: hidden;
+}
+.acc-a p {
+  margin: 0;
+  padding: 0 14px 13px;
+  color: #c5cfd1;
+}
+
+/* dialogs: admin.html's dialog look (panel, 1px line, 10px radius) as a fade-in overlay */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5vh 14px;
+  overflow: auto;
+  z-index: 40;
+  animation: fadein 0.18s ease both;
+}
+.modal .box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  width: 100%;
+  max-width: 540px;
+}
+.modal .box.wide {
+  max-width: 700px;
+}
+.radio {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.radio input {
+  width: auto !important;
+}
+.radio.on {
+  border-color: var(--g);
+  background: #3ddc9710;
+}
+.receipt {
+  background: #fff;
+  color: #1b2430;
+  border-radius: 8px;
+  padding: 24px;
+  font-size: 14px;
+}
+.receipt h3 {
+  margin: 0;
+  letter-spacing: 0.14em;
+}
+.receipt table {
+  min-width: 0;
+}
+.receipt th,
+.receipt td {
+  border-color: #d6dde2;
+  color: #1b2430;
+}
+.receipt th {
+  color: #5a6b75;
+}
+.receipt .tot {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+  margin-top: 12px;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+  .receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+/* assistant extras (the base look comes from admin.html's CSS in veritas-ui.css) */
+#chips button {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.nbg {
+  font-style: normal;
+  margin-left: 4px;
+}
+
+/* a button inside a link keeps the normal button text colour, not the link green */
+a > button:not(.pri) {
+  color: var(--ink);
+}
+a > button.pri {
+  color: #04170f;
+}
+
+/* The profile page's contact form has id="cf", the same id the help assistant's message form uses, so it picked up the
+   assistant's flex row. Inside a page body it is a normal stacked form. */
+.pg #cf {
+  display: block;
+  padding: 0;
+  border-top: 0;
+}
+.pg #cf input {
+  flex: none;
+}
+
+/* tables scroll sideways on narrow screens instead of squeezing every cell into a few characters */
+.tw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tw table {
+  min-width: 680px;
+}
+.tw td:nth-child(n) {
+  vertical-align: middle;
+}
+
+/* Performance: large translucent surfaces no longer blur what is behind them (it was a near-black gradient, so the blur was
+   invisible but cost a lot of paint time on every scroll). The sidebar, dialogs and top bar keep their blur. The fixed background
+   layers get their own GPU layer so scrolling does not repaint them. */
+.panel,
+.card,
+.acc,
+.guide {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body::before,
+body::after {
+  transform: translateZ(0);
+}

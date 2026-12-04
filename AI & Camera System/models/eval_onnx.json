@@ -1,0 +1,54 @@
+{
+  "leanbot": {
+    "images": 119,
+    "by_confidence": {
+      "0.25": {
+        "tp": 157,
+        "fp": 13,
+        "fn": 4,
+        "precision": 0.924,
+        "recall": 0.975
+      },
+      "0.5": {
+        "tp": 157,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.969,
+        "recall": 0.975
+      },
+      "0.7": {
+        "tp": 153,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.975,
+        "recall": 0.95
+      }
+    }
+  },
+  "plate": {
+    "images": 24,
+    "by_confidence": {
+      "0.25": {
+        "tp": 24,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.96,
+        "recall": 1.0
+      },
+      "0.5": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "0.7": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.958
+      }
+    }
+  }
+}

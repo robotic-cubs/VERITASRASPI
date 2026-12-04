@@ -1,0 +1,1 @@
+import{i as e,o as t,r as n,s as r,t as i}from"./site-DpVHBYXv.js";r();var a=t(),o=n(),s=new URLSearchParams(location.search).get(`page`)||document.body.dataset.page||`index`;(0,a.createRoot)(document.getElementById(`root`)).render((0,o.jsx)(i,{src:`./legacy/portal/${e(s)}`}));

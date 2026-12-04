@@ -1,0 +1,6 @@
+.vmon-plate-evidence { width:176px; min-width:176px; height:82px; overflow:hidden; border:1px solid var(--line,#293336); border-radius:11px; background:rgba(255,255,255,.035); }
+.vmon-plate-evidence img { display:block; width:100%; height:100%; object-fit:cover; }
+.vmon-no-plate { display:grid; align-content:center; justify-items:center; gap:5px; width:100%; height:100%; color:var(--mut,#849092); text-align:center; }
+.vmon-no-plate span { color:var(--g,#2fe38a); font-size:18px; }
+.vmon-no-plate small { font-size:11px; }
+@media (max-width:720px) { .vmon-plate-evidence { width:150px; min-width:150px; } }

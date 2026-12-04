@@ -1,0 +1,52 @@
+VERITAS RASPBERRY PI STARTUP
+============================
+
+The launcher runs these stages in order:
+  1. Calibrate both cameras (interactive desktop windows)
+  2. Start camera services only (check both feeds, then press Ctrl+C)
+  3. Start the full system (leave this running while VERITAS is in use)
+
+ONE-TIME PI SETUP
+-----------------
+sudo apt update
+sudo apt install -y unzip python3 python3-venv python3-pip \
+  python3-gpiozero python3-lgpio v4l-utils
+sudo usermod -aG video,gpio "$USER"
+sudo reboot
+
+STARTUP
+-------
+Open Raspberry Pi OS desktop Terminal and run from the existing project folder:
+cd ~/VERITAS
+
+List the camera devices and verify the project mapping:
+v4l2-ctl --list-devices
+
+The supplied mapping is TOPDOWN = PC camera device 0 and FOOT = XJS camera
+device 2. If the listing differs, set VERITAS_TOPDOWN_CAMERA and
+VERITAS_FOOT_CAMERA in this Terminal before running the launch commands.
+
+Stage 1 — calibrate both cameras. Choose option 3 in the calibration prompt;
+calibrate TOPDOWN first and then FOOT. Press S to accept the selected landmarks
+and again to save the reviewed overlay:
+python3 "Running/Run VERITAS on Raspberry Pi.py" calibrate
+
+Stage 2 — start the camera services check. Wait for both feeds, then press
+Ctrl+C once and wait for the launcher to return to the shell:
+python3 "Running/Run VERITAS on Raspberry Pi.py" services
+
+Stage 3 — start all VERITAS services, cameras, GPIO signals, and website. Leave
+this terminal running while VERITAS is in use; press Ctrl+C to stop:
+python3 "Running/Run VERITAS on Raspberry Pi.py" full
+
+The full system can also be started directly because full is the default:
+python3 "Running/Run VERITAS on Raspberry Pi.py"
+
+The Pi needs internet for its first dependency installation. Calibration
+requires the Raspberry Pi desktop because it opens camera windows. The startup
+scripts keep their progress and service logs in the Terminal and project logs/
+folder. The launcher calls the three included shell scripts from the project
+folder, so do not move those files elsewhere.
+
+
+

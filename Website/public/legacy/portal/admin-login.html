@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administrator Login | VERITAS</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/logos/VERITAS_LOGO.png" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/chatbot.css" />
+  </head>
+  <body>
+    <main id="main">
+      <div class="pg">
+        <div class="authwrap">
+          <div class="formcard narrow">
+            <div class="panel">
+              <span class="eyebrow">Authorised staff only</span>
+              <h1>Administrator Login</h1>
+              <p class="sub">Sign in with your VERITAS administrator account. Access is checked by the server, not by this page.</p>
+              <form id="f" novalidate>
+                <label for="e">Email</label><input type="email" id="e" autocomplete="username" required />
+                <label for="p">Password</label><input type="password" id="p" autocomplete="current-password" required />
+                <div id="cbox" hidden><label for="c">Email verification code</label><input type="text" id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></div>
+                <button class="pri go" id="go">Sign in as administrator</button>
+                <div class="msg" id="msg" role="alert"></div>
+              </form>
+              <p class="foot hint">Not a staff member? <a href="login.html">Driver login</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="../assets/js/veritas-config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/car-nav.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script>
+      (() => {
+        const supabasePortal = window.VERITAS_SUPABASE_AUTH_ENABLED === true && window.VERITAS_SUPABASE_API_ENABLED === true;
+        const isReactPortalEntry = /\/portal\.html$/.test(location.pathname);
+        // The React entry mounts the chosen login workflow itself. Do not also
+        // start the legacy page script here or it duplicates the shared header.
+        if (isReactPortalEntry) return;
+        if (supabasePortal && !isReactPortalEntry) {
+          const target = location.protocol === 'file:'
+            ? new URL('http://127.0.0.1:5173/portal.html')
+            : new URL('/portal.html', location.origin);
+          target.searchParams.set('page', 'admin-login');
+          for (const [key, value] of new URLSearchParams(location.search)) {
+            if (key !== 'page') target.searchParams.append(key, value);
+          }
+          location.replace(target.href);
+          return;
+        }
+        if (!supabasePortal) {
+          const legacyScript = document.createElement('script');
+          legacyScript.src = 'assets/js/admin-login-inline-01.js';
+          document.body.appendChild(legacyScript);
+        }
+      })();
+    </script>
+    <script src="assets/js/chatbot.js" defer></script>
+  </body>
+</html>
